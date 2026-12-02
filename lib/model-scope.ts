@@ -6,6 +6,7 @@ import {
 } from "@earendil-works/pi-coding-agent";
 import type { Api, Model } from "@earendil-works/pi-ai";
 import { isThinkingLevel } from "./thinking-levels";
+import { newestModelsFirst } from "./model-order";
 
 /**
  * Model scoping shared by the UI selector and AgentSession startup.
@@ -134,12 +135,13 @@ export async function resolveVisibleModels(
  * list is sorted by provider id only, so each provider keeps its registry
  * order, which for a models.json provider is the file's order (#783). The TUI
  * also lifts the current and default models to the top; the web selector marks
- * them in place instead.
+ * them in place instead. Unlike the TUI, a provider pi ships lists each model's
+ * newest version first (`newestModelsFirst()`).
  */
 export function orderSelectorModels(scope: ModelScopeResult): Model<Api>[] {
   if (scope.scopedModels.length > 0) return [...scope.visible];
   // Array.prototype.sort is stable: models of one provider keep their order.
-  return [...scope.visible].sort((a, b) => a.provider.localeCompare(b.provider));
+  return newestModelsFirst([...scope.visible].sort((a, b) => a.provider.localeCompare(b.provider)));
 }
 
 /**

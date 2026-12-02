@@ -17,6 +17,7 @@ import {
   type PatternResolution,
 } from "./enabled-models";
 import { getProjectTrustStatus } from "./project-trust";
+import { newestModelsFirst } from "./model-order";
 
 /**
  * SDK adapter for the pure `enabledModels` editor in `lib/enabled-models.ts`.
@@ -152,8 +153,11 @@ export function buildEnabledModelsView({
   const state = computeEnabledModelsState(input);
   const enabled = new Set(state.enabled);
 
+  // By name, but a provider pi ships lists each model's newest version first.
+  const ordered = newestModelsFirst([...models].sort((a, b) =>
+    modelNameCollator.compare(a.name || a.id, b.name || b.id) || modelNameCollator.compare(a.id, b.id)));
   const byProvider = new Map<string, EnabledModelsModelView[]>();
-  for (const model of models) {
+  for (const model of ordered) {
     const ref = modelRef(model);
     const pin = state.pins[ref];
     const entry: EnabledModelsModelView = {
@@ -170,7 +174,6 @@ export function buildEnabledModelsView({
   }
 
   const providers: EnabledModelsProviderView[] = [...byProvider.entries()].map(([id, entries]) => {
-    entries.sort((a, b) => modelNameCollator.compare(a.name, b.name) || modelNameCollator.compare(a.id, b.id));
     return {
       id,
       name: providerNames.get(id) ?? id,
