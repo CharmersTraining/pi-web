@@ -1651,6 +1651,7 @@ export const koLocale: LocalePlugin = {
     "models.oauthNoBrowser": "브라우저 창이 자동으로 열리지 않았다면",
     "models.oauthOpenLoginPage": "여기를 눌러 로그인 페이지 열기",
     "models.oauthOpenLoginPageEnd": ".",
+    "models.oauthRemoteRedirect": "이 브라우저가 Pi Web과 다른 컴퓨터에 있다면 로그인 후 {origin}의 오류 페이지가 표시됩니다. 정상입니다. 그 페이지의 주소를 복사해 여기에 붙여넣으세요.",
     "models.oauthValuePlaceholder": "여기에 붙여넣기…",
     "models.oauthDeviceCode": "인증 페이지에서 아래 코드를 입력하세요:",
     "models.addHeader": "헤더 추가",
