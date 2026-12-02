@@ -1651,6 +1651,7 @@ export const enLocale: LocalePlugin = {
     "models.oauthNoBrowser": "If the browser window did not open,",
     "models.oauthOpenLoginPage": "click here to open the login page",
     "models.oauthOpenLoginPageEnd": ".",
+    "models.oauthRemoteRedirect": "If this browser isn't on the computer running Pi Web, it will show an error page at {origin} after you sign in. That's expected: copy that page's address and paste it here.",
     "models.oauthValuePlaceholder": "Enter value…",
     "models.oauthDeviceCode": "Open the verification page and enter this code:",
     "models.addHeader": "Add header",

@@ -1651,6 +1651,7 @@ export const zhTWLocale: LocalePlugin = {
     "models.oauthNoBrowser": "如果瀏覽器視窗沒有開啟，",
     "models.oauthOpenLoginPage": "點此開啟登入頁面",
     "models.oauthOpenLoginPageEnd": "。",
+    "models.oauthRemoteRedirect": "如果這個瀏覽器和 Pi Web 不在同一台電腦上，登入後它會顯示 {origin} 的錯誤頁面。這是正常的：複製該頁面的網址並貼到這裡。",
     "models.oauthValuePlaceholder": "輸入內容…",
     "models.oauthDeviceCode": "開啟驗證頁面，輸入下方的代碼：",
     "models.addHeader": "新增 Header",

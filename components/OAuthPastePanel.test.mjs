@@ -40,6 +40,13 @@ test("the hint line carries the caller's link to the sign-in page", () => {
   assert.match(html, /<p class="oauth-paste-hint"><a href="https:\/\/example\.test\/authorize">open the login page<\/a><\/p>/);
 });
 
+test("a note is its own line after the hint, and either can be shown without the other", () => {
+  const both = render({ value: "", hint: "Open the login page.", note: "Paste the error page's address." });
+  assert.match(both, /<p class="oauth-paste-hint">Open the login page\.<\/p><p class="oauth-paste-hint">Paste the error page&#x27;s address\.<\/p>/);
+  const noteOnly = render({ value: "", note: "Paste the error page's address." });
+  assert.equal(noteOnly.match(/oauth-paste-hint/g).length, 1);
+});
+
 test("the box can carry an accessible name, and waits with its button while a value is checked", () => {
   const named = render({ value: "http://x/?code=1", inputLabel: "Address the browser landed on" });
   assert.match(named, /<input class="oauth-paste-input" placeholder="[^"]*" aria-label="Address the browser landed on" value="http:\/\/x\/\?code=1"\/>/);

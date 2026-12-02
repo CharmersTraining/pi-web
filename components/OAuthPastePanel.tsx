@@ -24,8 +24,8 @@ export function oauthPasteKeySubmits(event: OAuthPasteKey, plainEnterSubmits: bo
 
 /**
  * The paste step of a sign-in started on the server: what to do, an optional
- * line with a link to the sign-in page for when no browser window opened, and
- * one box for the redirected address or code. The box is always shown, since
+ * line with a link to the sign-in page for when no browser window opened, an
+ * optional note on what the browser will show, and one box for the redirected address or code. The box is always shown, since
  * a remote or phone browser cannot reach the server's own callback listener.
  * The button submits a non-empty value, and so does Enter, or only Cmd/Ctrl+Enter
  * when `plainEnterSubmits` is false; `disabled` holds both while a value is
@@ -34,6 +34,7 @@ export function oauthPasteKeySubmits(event: OAuthPasteKey, plainEnterSubmits: bo
 export function OAuthPastePanel({
   message,
   hint,
+  note,
   value,
   placeholder,
   submitLabel,
@@ -46,6 +47,8 @@ export function OAuthPastePanel({
 }: {
   message: ReactNode;
   hint?: ReactNode;
+  /** A second line under the hint, e.g. that the browser will end on an error page whose address to paste. */
+  note?: ReactNode;
   value: string;
   placeholder: string;
   submitLabel: string;
@@ -63,6 +66,7 @@ export function OAuthPastePanel({
     <div className="oauth-paste-panel">
       <p className="oauth-paste-message">{message}</p>
       {hint && <p className="oauth-paste-hint">{hint}</p>}
+      {note && <p className="oauth-paste-hint">{note}</p>}
       <div className="oauth-paste-row">
         <input
           ref={inputRef}

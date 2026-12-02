@@ -79,6 +79,7 @@ import { ProviderIcon } from "./ProviderIcon";
 import { ProviderUsageSummary } from "./ProviderUsageSummary";
 import { readJsonOrThrow } from "@/lib/fetch-json";
 import { errorMessage } from "@/lib/errors";
+import { unreachableRedirectOrigin } from "@/lib/oauth-redirect";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -1504,6 +1505,12 @@ function OAuthDetail({ provider, onRefresh, enabledModels, contextSettings }: {
     }
   }, [provider.id, t]);
 
+  // A browser on another computer cannot reach pi's loopback redirect, so say
+  // that the error page it gets is expected and its address is what to paste.
+  const redirectOrigin = loginState.phase === "prompt"
+    ? unreachableRedirectOrigin(loginState.placeholder, window.location.hostname)
+    : null;
+
   const isWorking = loginState.phase === "connecting" || loginState.phase === "progress" ||
     loginState.phase === "auth" || loginState.phase === "device_code" ||
     loginState.phase === "prompt" || loginState.phase === "select";
@@ -1595,6 +1602,7 @@ function OAuthDetail({ provider, onRefresh, enabledModels, contextSettings }: {
                 {t("models.oauthOpenLoginPageEnd")}
               </>
             ) : undefined}
+            note={redirectOrigin ? t("models.oauthRemoteRedirect", { origin: redirectOrigin }) : undefined}
             value={inputValue}
             placeholder={loginState.phase === "auth" ? "http://localhost:1455/auth/callback?code=…" : (loginState.placeholder ?? t("models.oauthValuePlaceholder"))}
             submitLabel={t("i18n.submit")}
