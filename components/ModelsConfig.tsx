@@ -108,7 +108,8 @@ type OAuthLoginState =
   | { phase: "connecting" }
   | { phase: "auth"; url: string; instructions: string | null; token: string }
   | { phase: "device_code"; userCode: string; verificationUri: string; intervalSeconds: number | null; expiresInSeconds: number | null }
-  | { phase: "prompt"; message: string; placeholder: string | null; token: string }
+  // url: the login page from the "auth" step before this prompt, if there was one.
+  | { phase: "prompt"; message: string; placeholder: string | null; token: string; url?: string }
   | { phase: "select"; message: string; options: { id: string; label: string }[]; token: string }
   | { phase: "progress"; message: string }
   | { phase: "success" }
@@ -1437,7 +1438,13 @@ function OAuthDetail({ provider, onRefresh, enabledModels, contextSettings }: {
         });
         window.open(data.verificationUri!, "_blank", "noopener,noreferrer");
       } else if (data.type === "prompt_request") {
-        setLoginState({ phase: "prompt", message: data.message!, placeholder: data.placeholder ?? null, token: data.token! });
+        // pi asks for the code right after it reports the login page. Keep the
+        // link: it is the only way to the page when the browser blocked
+        // window.open(), as mobile browsers do outside a tap.
+        setLoginState((prev) => ({
+          phase: "prompt", message: data.message!, placeholder: data.placeholder ?? null, token: data.token!,
+          url: prev.phase === "auth" || prev.phase === "prompt" ? prev.url : undefined,
+        }));
       } else if (data.type === "select_request") {
         setLoginState({ phase: "select", message: data.message!, options: data.options ?? [], token: data.token! });
       } else if (data.type === "progress") {
@@ -1586,7 +1593,7 @@ function OAuthDetail({ provider, onRefresh, enabledModels, contextSettings }: {
             message={loginState.phase === "auth"
               ? t("models.oauthPasteRedirect")
               : loginState.message}
-            hint={loginState.phase === "auth" ? (
+            hint={loginState.url ? (
               <>
                 {t("models.oauthNoBrowser")}{" "}
                 <a href={loginState.url} target="_blank" rel="noopener noreferrer">
